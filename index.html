@@ -1,0 +1,1353 @@
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mira Aoyagi — Photographs of Quiet Light</title>
+	<style>
+	  /* ============ Tokens ============ */
+	  :root {
+	    --bg:         #ffffff;
+	    --text:       #000000;
+	    --text-soft:  rgba(0,0,0,0.72);
+	    --text-mute:  rgba(0,0,0,0.5);
+	    --text-faint: rgba(0,0,0,0.3);
+	    --line:       rgba(0,0,0,0.12);
+	    --line-soft:  rgba(0,0,0,0.06);
+	    --paper:      rgba(0,0,0,0.04);
+	    --serif: 'Times New Roman', 'Songti SC', 'STSong', serif;
+	    --sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', sans-serif;
+	    --mono:  ui-monospace, 'Cascadia Code', 'Source Code Pro', monospace;
+	    --ease-quiet:    cubic-bezier(.22, 1, .36, 1);
+	    --ease-precise:  cubic-bezier(.4, 0, .2, 1);
+	    --ease-emphasis: cubic-bezier(.16, 1, .3, 1);
+	    --max-w: 1400px;
+	  }
+	  *, *::before, *::after { box-sizing: border-box; }
+	  html { scroll-behavior: smooth; }
+	  body {
+	    margin: 0;
+	    background: var(--bg);
+	    color: var(--text);
+	    font-family: var(--serif);
+	    font-size: 16px;
+	    line-height: 1.65;
+	    -webkit-font-smoothing: antialiased;
+	    text-rendering: optimizeLegibility;
+	  }
+	  img { display: block; max-width: 100%; }
+	  a { color: inherit; text-decoration: none; }
+	  button { font-family: inherit; cursor: pointer; border: none; background: none; padding: 0; color: inherit; }
+	  /* ============ Noise overlay ============ */
+	  .noise-overlay {
+	    position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+	    opacity: 0.035;
+	    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+	    animation: noise 20s linear infinite;
+	  }
+	  @keyframes noise {
+	    0%,100% { transform: translate(0,0); }
+	    20%     { transform: translate(-8%, 4%); }
+	    40%     { transform: translate(6%, -4%); }
+	    60%     { transform: translate(-10%, 6%); }
+	    80%     { transform: translate(-4%, -2%); }
+	  }
+	  /* ============ Nav ============ */
+	  .nav {
+	    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+	    display: flex; justify-content: space-between; align-items: center;
+	    padding: 1.5rem 2rem;
+	    transition: background-color 300ms var(--ease-quiet), border-color 300ms var(--ease-quiet);
+	    border-bottom: 1px solid transparent;
+	  }
+	  .nav.is-scrolled {
+	    background: rgba(255,255,255,0.86);
+	    backdrop-filter: blur(10px);
+	    -webkit-backdrop-filter: blur(10px);
+	    border-bottom-color: var(--line-soft);
+	  }
+	  .nav__brand {
+	    font-family: var(--serif);
+	    font-size: 1.2rem;
+	    letter-spacing: 0.005em;
+	  }
+	  .nav__brand em { font-style: italic; color: var(--text-mute); }
+	  .nav__menu {
+	    display: flex; gap: 2.5rem;
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.22em;
+	    text-transform: uppercase;
+	  }
+	  .nav__menu a {
+	    position: relative;
+	    color: var(--text-soft);
+	    transition: color 300ms var(--ease-quiet);
+	    padding-bottom: 4px;
+	  }
+	  .nav__menu a::after {
+	    content: '';
+	    position: absolute;
+	    left: 0; right: 0; bottom: 0;
+	    height: 1px;
+	    background: var(--text);
+	    transform: scaleX(0);
+	    transform-origin: left;
+	    transition: transform 400ms var(--ease-quiet);
+	  }
+	  .nav__menu a:hover { color: var(--text); }
+	  .nav__menu a:hover::after { transform: scaleX(1); }
+	  @media (max-width: 640px) {
+	    .nav { padding: 1.1rem 1.25rem; }
+	    .nav__menu { gap: 1.25rem; }
+	    .nav__menu a:nth-child(3) { display: none; }
+	  }
+	  /* ============ Hero ============ */
+	  .hero {
+	    padding: 9rem 2rem 5rem;
+	    max-width: var(--max-w);
+	    margin: 0 auto;
+	    display: grid;
+	    grid-template-columns: 1.35fr 1fr;
+	    gap: 6rem;
+	    align-items: end;
+	    min-height: 90vh;
+	  }
+	  .hero__eyebrow {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.24em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    margin-bottom: 3rem;
+	    opacity: 0;
+	    transform: translateY(16px);
+	    animation: rise 800ms var(--ease-quiet) 200ms forwards;
+	  }
+	  .hero__eyebrow span { color: var(--text); }
+	  .hero__title {
+	    font-family: var(--serif);
+	    font-weight: 400;
+	    font-size: clamp(2.6rem, 6.8vw, 6.2rem);
+	    line-height: 1.02;
+	    letter-spacing: -0.018em;
+	    margin: 0 0 3rem;
+	  }
+	  .hero__title .line {
+	    display: block;
+	    overflow: hidden;
+	    padding-bottom: 0.08em;
+	  }
+	  .hero__title .inner {
+	    display: block;
+	    transform: translateY(110%);
+	    transition: transform 1200ms var(--ease-emphasis);
+	  }
+	  .hero__title .line:nth-child(2) .inner { transition-delay: 140ms; }
+	  .hero__title .line:nth-child(3) .inner { transition-delay: 280ms; }
+	  .hero.is-in .hero__title .inner { transform: translateY(0); }
+	  .hero__title em { font-style: italic; color: var(--text-soft); }
+	  .hero__lede {
+	    font-family: var(--serif);
+	    font-style: italic;
+	    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+	    line-height: 1.55;
+	    color: var(--text-soft);
+	    max-width: 32em;
+	    margin: 0;
+	    opacity: 0;
+	    transform: translateY(16px);
+	    animation: rise 1000ms var(--ease-quiet) 900ms forwards;
+	  }
+	  @keyframes rise {
+	    to { opacity: 1; transform: translateY(0); }
+	  }
+	  .hero__right {
+	    display: flex;
+	    flex-direction: column;
+	    align-items: flex-start;
+	  }
+	  .hero__portrait {
+	    width: 100%;
+	    max-width: 380px;
+	    aspect-ratio: 4 / 5;
+	    overflow: hidden;
+	    position: relative;
+	    background: var(--paper);
+	    opacity: 0;
+	    transform: scale(0.97);
+	    animation: portrait-in 1400ms var(--ease-emphasis) 500ms forwards;
+	  }
+	  .hero__portrait img {
+	    width: 100%; height: 100%;
+	    object-fit: cover;
+	    animation: kenburns-portrait 26s ease-in-out infinite alternate;
+	  }
+	  @keyframes portrait-in {
+	    to { opacity: 1; transform: scale(1); }
+	  }
+	  @keyframes kenburns-portrait {
+	    0%   { transform: scale(1.08) translate(-1.2%, -1%); }
+	    100% { transform: scale(1.16) translate(1.5%, 1.2%); }
+	  }
+	  .hero__caption {
+	    margin-top: 1rem;
+	    display: flex;
+	    justify-content: space-between;
+	    width: 100%;
+	    max-width: 380px;
+	    font-family: var(--sans);
+	    font-size: 0.68rem;
+	    letter-spacing: 0.16em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    opacity: 0;
+	    animation: fade 800ms var(--ease-quiet) 1300ms forwards;
+	  }
+	  @keyframes fade { to { opacity: 1; } }
+	  @media (max-width: 900px) {
+	    .hero {
+	      grid-template-columns: 1fr;
+	      gap: 3rem;
+	      padding: 7rem 1.5rem 3rem;
+	      min-height: auto;
+	    }
+	    .hero__portrait { max-width: 300px; }
+	    .hero__caption { max-width: 300px; }
+	  }
+	  /* ============ Section base ============ */
+	  .section {
+	    padding: 8rem 2rem;
+	    max-width: var(--max-w);
+	    margin: 0 auto;
+	    border-top: 1px solid var(--line);
+	  }
+	  .section-label {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.24em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    margin-bottom: 2.5rem;
+	  }
+	  .section-title {
+	    font-family: var(--serif);
+	    font-weight: 400;
+	    font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+	    line-height: 1.12;
+	    letter-spacing: -0.012em;
+	    margin: 0 0 4rem;
+	    max-width: 22em;
+	  }
+	  @media (max-width: 768px) {
+	    .section { padding: 5rem 1.5rem; }
+	  }
+	  /* ============ About ============ */
+	  .about {
+	    display: grid;
+	    grid-template-columns: 1fr 1.7fr;
+	    gap: 6rem;
+	  }
+	  .about__label {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.24em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	  }
+	  .about__body { max-width: 38em; }
+	  .about__lede {
+	    font-family: var(--serif);
+	    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+	    line-height: 1.42;
+	    letter-spacing: -0.008em;
+	    margin: 0 0 2.5rem;
+	  }
+	  .about__lede .line { display: block; overflow: hidden; padding-bottom: 0.05em; }
+	  .about__lede .inner {
+	    display: block;
+	    transform: translateY(110%);
+	    transition: transform 1100ms var(--ease-emphasis);
+	  }
+	  .about.is-in .about__lede .inner { transform: translateY(0); }
+	  .about.is-in .about__lede .line:nth-child(2) .inner { transition-delay: 120ms; }
+	  .about__body p {
+	    font-family: var(--serif);
+	    font-size: 1.05rem;
+	    line-height: 1.75;
+	    color: var(--text-soft);
+	    margin: 0 0 1.5rem;
+	  }
+	  .about__body p:last-child { margin-bottom: 0; }
+	  .about__body em { font-style: italic; }
+	  .about__sign {
+	    margin-top: 3rem;
+	    display: flex;
+	    gap: 2.5rem;
+	    flex-wrap: wrap;
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.18em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	  }
+	  .about__sign span { color: var(--text); }
+	  @media (max-width: 900px) {
+	    .about { grid-template-columns: 1fr; gap: 2rem; }
+	  }
+	  /* ============ Works ============ */
+	  .works__header {
+	    display: flex;
+	    justify-content: space-between;
+	    align-items: flex-end;
+	    margin-bottom: 5rem;
+	    gap: 4rem;
+	    flex-wrap: wrap;
+	  }
+	  .works__title {
+	    font-family: var(--serif);
+	    font-weight: 400;
+	    font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+	    line-height: 1.12;
+	    letter-spacing: -0.012em;
+	    margin: 0;
+	    max-width: 18em;
+	  }
+	  .works__title em { font-style: italic; color: var(--text-soft); }
+	  .works__count {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.22em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    white-space: nowrap;
+	    padding-bottom: 0.5rem;
+	  }
+	  .works__grid {
+	    column-count: 3;
+	    column-gap: 36px;
+	  }
+	  @media (max-width: 1000px) {
+	    .works__grid { column-count: 2; column-gap: 20px; }
+	  }
+	  @media (max-width: 600px) {
+	    .works__grid { column-count: 1; }
+	  }
+	  .work {
+	    break-inside: avoid;
+	    margin-bottom: 36px;
+	    opacity: 0;
+	    transform: translateY(36px);
+	    transition: opacity 1000ms var(--ease-quiet), transform 1000ms var(--ease-quiet);
+	  }
+	  .work.is-in {
+	    opacity: 1;
+	    transform: translateY(0);
+	  }
+	  @media (max-width: 1000px) {
+	    .work { margin-bottom: 24px; }
+	  }
+	  .work__btn {
+	    display: block;
+	    width: 100%;
+	    text-align: left;
+	    position: relative;
+	  }
+	  .work__image {
+	    position: relative;
+	    overflow: hidden;
+	    background: var(--paper);
+	  }
+	  .work__image img {
+	    width: 100%;
+	    height: auto;
+	    display: block;
+	    transition: transform 900ms var(--ease-quiet);
+	    animation: kenburns-soft 22s ease-in-out infinite alternate;
+	    will-change: transform;
+	  }
+	  @keyframes kenburns-soft {
+	    0%   { transform: scale(1) translate(0,0); }
+	    100% { transform: scale(1.055) translate(-1%, -1%); }
+	  }
+	  .work:hover .work__image img {
+	    transform: scale(1.04);
+	    animation-play-state: paused;
+	  }
+	  .work__view {
+	    position: absolute;
+	    right: 1rem;
+	    bottom: 1rem;
+	    width: 44px;
+	    height: 44px;
+	    background: rgba(255,255,255,0.94);
+	    color: #000;
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    font-family: var(--serif);
+	    font-size: 1.6rem;
+	    font-weight: 400;
+	    line-height: 1;
+	    opacity: 0;
+	    transform: translateY(10px) scale(0.88);
+	    transition: opacity 400ms var(--ease-quiet), transform 500ms var(--ease-quiet);
+	    pointer-events: none;
+	  }
+	  .work:hover .work__view {
+	    opacity: 1;
+	    transform: translateY(0) scale(1);
+	  }
+	  .work__caption {
+	    display: flex;
+	    justify-content: space-between;
+	    align-items: baseline;
+	    margin-top: 1rem;
+	    gap: 1rem;
+	  }
+	  .work__name {
+	    font-family: var(--serif);
+	    font-size: 1.05rem;
+	    color: var(--text);
+	    line-height: 1.3;
+	  }
+	  .work__name em { font-style: italic; color: var(--text-soft); }
+	  .work__year {
+	    font-family: var(--sans);
+	    font-size: 0.68rem;
+	    letter-spacing: 0.18em;
+	    color: var(--text-mute);
+	    white-space: nowrap;
+	  }
+	  /* ============ Archive marquee ============ */
+	  .archive {
+	    padding: 8rem 0;
+	    border-top: 1px solid var(--line);
+	    overflow: hidden;
+	  }
+	  .archive__header {
+	    max-width: var(--max-w);
+	    margin: 0 auto 4rem;
+	    padding: 0 2rem;
+	    display: flex;
+	    justify-content: space-between;
+	    align-items: flex-end;
+	    gap: 2rem;
+	    flex-wrap: wrap;
+	  }
+	  .archive__title {
+	    font-family: var(--serif);
+	    font-weight: 400;
+	    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+	    line-height: 1.15;
+	    margin: 0;
+	    max-width: 22em;
+	  }
+	  .archive__title em { font-style: italic; color: var(--text-soft); }
+	  .archive__hint {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.22em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	  }
+	  .archive__track {
+	    display: flex;
+	    gap: 1.25rem;
+	    width: max-content;
+	    animation: scroll-x 80s linear infinite;
+	  }
+	  .archive:hover .archive__track { animation-play-state: paused; }
+	  .archive__item {
+	    flex-shrink: 0;
+	    width: 240px;
+	    height: 300px;
+	    overflow: hidden;
+	    position: relative;
+	    background: var(--paper);
+	  }
+	  .archive__item img {
+	    width: 100%;
+	    height: 100%;
+	    object-fit: cover;
+	    animation: kenburns-soft 18s ease-in-out infinite alternate;
+	  }
+	  .archive__item-label {
+	    position: absolute;
+	    left: 0.75rem;
+	    bottom: 0.75rem;
+	    font-family: var(--sans);
+	    font-size: 0.6rem;
+	    letter-spacing: 0.18em;
+	    text-transform: uppercase;
+	    color: #fff;
+	    background: rgba(0,0,0,0.55);
+	    padding: 0.35rem 0.6rem;
+	    opacity: 0;
+	    transform: translateY(4px);
+	    transition: opacity 300ms var(--ease-quiet), transform 300ms var(--ease-quiet);
+	  }
+	  .archive__item:hover .archive__item-label {
+	    opacity: 1;
+	    transform: translateY(0);
+	  }
+	  @keyframes scroll-x {
+	    from { transform: translateX(0); }
+	    to   { transform: translateX(-50%); }
+	  }
+	  @media (max-width: 768px) {
+	    .archive__item { width: 180px; height: 225px; }
+	  }
+	  /* ============ Featured ============ */
+	  .featured {
+	    padding: 8rem 2rem;
+	    max-width: var(--max-w);
+	    margin: 0 auto;
+	    border-top: 1px solid var(--line);
+	  }
+	  .featured__grid {
+	    display: grid;
+	    grid-template-columns: 1.4fr 1fr;
+	    gap: 5rem;
+	    align-items: center;
+	  }
+	  .featured__image {
+	    overflow: hidden;
+	    aspect-ratio: 4 / 5;
+	    background: var(--paper);
+	  }
+	  .featured__image img {
+	    width: 100%;
+	    height: 100%;
+	    object-fit: cover;
+	    animation: kenburns-portrait 30s ease-in-out infinite alternate;
+	  }
+	  .featured__text { max-width: 32em; }
+	  .featured__no {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.24em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    margin-bottom: 2rem;
+	  }
+	  .featured__title {
+	    font-family: var(--serif);
+	    font-weight: 400;
+	    font-size: clamp(1.8rem, 3vw, 2.6rem);
+	    line-height: 1.12;
+	    letter-spacing: -0.012em;
+	    margin: 0 0 1.5rem;
+	  }
+	  .featured__title em { font-style: italic; }
+	  .featured__meta {
+	    font-family: var(--sans);
+	    font-size: 0.78rem;
+	    letter-spacing: 0.08em;
+	    color: var(--text-mute);
+	    margin-bottom: 2rem;
+	  }
+	  .featured__meta span + span::before {
+	    content: '·';
+	    margin: 0 0.6rem;
+	    color: var(--text-faint);
+	  }
+	  .featured__body {
+	    font-family: var(--serif);
+	    font-size: 1.05rem;
+	    line-height: 1.75;
+	    color: var(--text-soft);
+	    margin: 0 0 1.5rem;
+	  }
+	  .featured__body em { font-style: italic; }
+	  @media (max-width: 900px) {
+	    .featured__grid { grid-template-columns: 1fr; gap: 3rem; }
+	  }
+	  /* ============ Contact ============ */
+	  .contact {
+	    padding: 10rem 2rem;
+	    max-width: var(--max-w);
+	    margin: 0 auto;
+	    border-top: 1px solid var(--line);
+	  }
+	  .contact__title {
+	    font-family: var(--serif);
+	    font-weight: 400;
+	    font-size: clamp(2.4rem, 5.2vw, 4.8rem);
+	    line-height: 1.05;
+	    letter-spacing: -0.018em;
+	    margin: 0 0 4rem;
+	    max-width: 16em;
+	  }
+	  .contact__title .line {
+	    display: block;
+	    overflow: hidden;
+	    padding-bottom: 0.08em;
+	  }
+	  .contact__title .inner {
+	    display: block;
+	    transform: translateY(110%);
+	    transition: transform 1200ms var(--ease-emphasis);
+	  }
+	  .contact.is-in .contact__title .inner { transform: translateY(0); }
+	  .contact.is-in .contact__title .line:nth-child(2) .inner { transition-delay: 140ms; }
+	  .contact.is-in .contact__title .line:nth-child(3) .inner { transition-delay: 280ms; }
+	  .contact__title em { font-style: italic; color: var(--text-soft); }
+	  .contact__email {
+	    margin-bottom: 5rem;
+	  }
+	  .contact__email-label {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.24em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    margin-bottom: 0.75rem;
+	  }
+	  .contact__email-link {
+	    font-family: var(--serif);
+	    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+	    letter-spacing: -0.01em;
+	    display: inline-block;
+	    position: relative;
+	    padding-bottom: 4px;
+	  }
+	  .contact__email-link::after {
+	    content: '';
+	    position: absolute;
+	    left: 0; right: 0; bottom: 0;
+	    height: 1px;
+	    background: var(--text);
+	    transform: scaleX(0.3);
+	    transform-origin: left;
+	    transition: transform 600ms var(--ease-quiet);
+	  }
+	  .contact__email-link:hover::after { transform: scaleX(1); }
+	  .contact__grid {
+	    display: grid;
+	    grid-template-columns: repeat(3, 1fr);
+	    gap: 3rem;
+	    padding-top: 3rem;
+	    border-top: 1px solid var(--line);
+	  }
+	  .contact__item-label {
+	    font-family: var(--sans);
+	    font-size: 0.68rem;
+	    letter-spacing: 0.22em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    margin-bottom: 1rem;
+	  }
+	  .contact__item-value {
+	    font-family: var(--serif);
+	    font-size: 1.05rem;
+	    line-height: 1.65;
+	    color: var(--text);
+	  }
+	  .contact__item-value a {
+	    border-bottom: 1px solid var(--line);
+	    padding-bottom: 2px;
+	    transition: border-color 300ms var(--ease-quiet);
+	  }
+	  .contact__item-value a:hover { border-color: var(--text); }
+	  @media (max-width: 768px) {
+	    .contact__grid { grid-template-columns: 1fr; gap: 2rem; }
+	    .contact { padding: 6rem 1.5rem; }
+	  }
+	  /* ============ Footer ============ */
+	  .footer {
+	    padding: 3rem 2rem;
+	    max-width: var(--max-w);
+	    margin: 0 auto;
+	    border-top: 1px solid var(--line);
+	    display: flex;
+	    justify-content: space-between;
+	    align-items: baseline;
+	    gap: 2rem;
+	    flex-wrap: wrap;
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.16em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	  }
+	  .footer__brand {
+	    font-family: var(--serif);
+	    font-size: 1rem;
+	    letter-spacing: 0.005em;
+	    text-transform: none;
+	    color: var(--text);
+	  }
+	  /* ============ Lightbox ============ */
+	  .lightbox {
+	    position: fixed;
+	    inset: 0;
+	    z-index: 1000;
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    pointer-events: none;
+	    opacity: 0;
+	    transition: opacity 450ms var(--ease-quiet);
+	  }
+	  .lightbox.is-open {
+	    opacity: 1;
+	    pointer-events: auto;
+	  }
+	  .lightbox__backdrop {
+	    position: absolute;
+	    inset: 0;
+	    background: rgba(255,255,255,0.97);
+	    backdrop-filter: blur(20px);
+	    -webkit-backdrop-filter: blur(20px);
+	  }
+	  .lightbox__close {
+	    position: absolute;
+	    top: 2rem;
+	    right: 2rem;
+	    z-index: 3;
+	    display: flex;
+	    align-items: center;
+	    gap: 0.75rem;
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.22em;
+	    text-transform: uppercase;
+	    color: var(--text);
+	    padding: 0.5rem;
+	  }
+	  .lightbox__close-icon {
+	    font-family: var(--serif);
+	    font-size: 1.6rem;
+	    line-height: 1;
+	  }
+	  .lightbox__nav {
+	    position: absolute;
+	    top: 50%;
+	    transform: translateY(-50%);
+	    z-index: 3;
+	    display: flex;
+	    align-items: center;
+	    gap: 0.75rem;
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.22em;
+	    text-transform: uppercase;
+	    color: var(--text);
+	    padding: 1rem;
+	  }
+	  .lightbox__nav--prev { left: 2rem; }
+	  .lightbox__nav--next { right: 2rem; }
+	  .lightbox__nav-icon {
+	    font-family: var(--serif);
+	    font-size: 1.4rem;
+	    line-height: 1;
+	  }
+	  .lightbox__frame {
+	    position: relative;
+	    z-index: 2;
+	    display: grid;
+	    grid-template-columns: 1.5fr 1fr;
+	    gap: 4rem;
+	    max-width: 1400px;
+	    width: 92vw;
+	    max-height: 86vh;
+	    padding: 0 6rem;
+	    align-items: center;
+	  }
+	  .lightbox__image-wrap {
+	    position: relative;
+	    max-height: 80vh;
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	  }
+	  .lightbox__image {
+	    max-width: 100%;
+	    max-height: 80vh;
+	    width: auto;
+	    height: auto;
+	    object-fit: contain;
+	    opacity: 0;
+	    transform: scale(0.97);
+	    transition: opacity 500ms var(--ease-quiet), transform 700ms var(--ease-emphasis);
+	    box-shadow: 0 30px 80px -30px rgba(0,0,0,0.25);
+	  }
+	  .lightbox.is-loaded .lightbox__image {
+	    opacity: 1;
+	    transform: scale(1);
+	  }
+	  .lightbox__meta {
+	    color: var(--text);
+	  }
+	  .lightbox__meta-label {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.22em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    margin-bottom: 1.75rem;
+	  }
+	  .lightbox__title {
+	    font-family: var(--serif);
+	    font-weight: 400;
+	    font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+	    line-height: 1.12;
+	    margin: 0 0 1rem;
+	    letter-spacing: -0.01em;
+	  }
+	  .lightbox__title em { font-style: italic; }
+	  .lightbox__meta-line {
+	    font-family: var(--sans);
+	    font-size: 0.78rem;
+	    color: var(--text-mute);
+	    margin-bottom: 2.5rem;
+	    letter-spacing: 0.05em;
+	  }
+	  .lightbox__meta-line span + span::before {
+	    content: '·';
+	    margin: 0 0.6rem;
+	    color: var(--text-faint);
+	  }
+	  .lightbox__desc {
+	    font-family: var(--serif);
+	    font-size: 1.05rem;
+	    line-height: 1.7;
+	    color: var(--text-soft);
+	    margin: 0 0 3rem;
+	    font-style: italic;
+	  }
+	  .lightbox__counter {
+	    font-family: var(--sans);
+	    font-size: 0.7rem;
+	    letter-spacing: 0.22em;
+	    text-transform: uppercase;
+	    color: var(--text-mute);
+	    padding-top: 1.5rem;
+	    border-top: 1px solid var(--line);
+	    display: flex;
+	    justify-content: space-between;
+	  }
+	  .lightbox__counter-current { color: var(--text); }
+	  @media (max-width: 1000px) {
+	    .lightbox__frame {
+	      grid-template-columns: 1fr;
+	      gap: 2rem;
+	      padding: 0 2rem;
+	      max-height: none;
+	      overflow-y: auto;
+	      align-items: flex-start;
+	      padding-top: 5rem;
+	      padding-bottom: 3rem;
+	    }
+	    .lightbox__nav { display: none; }
+	    .lightbox__close { top: 1.25rem; right: 1.25rem; }
+	    .lightbox__image { max-height: 60vh; }
+	    .lightbox__desc { margin-bottom: 1.5rem; }
+	  }
+	  /* ============ Reduce motion ============ */
+	  @media (prefers-reduced-motion: reduce) {
+	    *, *::before, *::after {
+	      animation-duration: 0.01ms !important;
+	      animation-iteration-count: 1 !important;
+	      transition-duration: 0.01ms !important;
+	    }
+	    .hero__title .inner,
+	    .about__lede .inner,
+	    .contact__title .inner { transform: translateY(0) !important; }
+	  }
+	</style>
+	</head>
+	<body>
+	<div class="noise-overlay" aria-hidden="true"></div>
+	<!-- ============ Nav ============ -->
+	<nav class="nav" id="nav">
+	  <div class="nav__brand">Mira Aoyagi <em>— Studio</em></div>
+	  <div class="nav__menu">
+	    <a href="#works">Works</a>
+	    <a href="#about">About</a>
+	    <a href="#contact">Contact</a>
+	  </div>
+	</nav>
+	<!-- ============ Hero ============ -->
+	<header class="hero" id="hero">
+	  <div class="hero__left">
+	    <div class="hero__eyebrow">
+	      <span>Independent photographer</span> &nbsp;·&nbsp; Kyoto / Lisbon &nbsp;·&nbsp; Est. 2014
+	    </div>
+	    <h1 class="hero__title">
+	      <span class="line"><span class="inner">Photographs of</span></span>
+	      <span class="line"><span class="inner"><em>quiet light,</em></span></span>
+	      <span class="line"><span class="inner">made slowly.</span></span>
+	    </h1>
+	    <p class="hero__lede">
+	      I work with 35mm film and natural light, mostly in the early hours before the city remembers itself. Portraits, interiors, and the long quiet of gardens in winter.
+	    </p>
+	  </div>
+	  <div class="hero__right">
+	    <div class="hero__portrait">
+	      <img src="https://picsum.photos/seed/mira-portrait-studio/800/1000" alt="Portrait of Mira Aoyagi in her studio">
+	    </div>
+	    <div class="hero__caption">
+	      <span>Mira, in her studio</span>
+	      <span>By Asa Ito · 2024</span>
+	    </div>
+	  </div>
+	</header>
+	<!-- ============ About ============ -->
+	<section class="section about" id="about">
+	  <div class="about__label">About / 01</div>
+	  <div class="about__body">
+	    <p class="about__lede">
+	      <span class="line"><span class="inner">For the past eleven years I have been making pictures</span></span>
+	      <span class="line"><span class="inner">in two cities I love and one I am still learning.</span></span>
+	    </p>
+	    <p>
+	      My work begins at 4:50 in the morning, usually with a thermos of barley tea, and ends when the light turns hard. I shoot on Kodak Portra 400 and a Leica M6 that was given to me by a friend leaving for Singapore. The camera is older than I am and slightly out of alignment on the rangefinder, which I have come to think of as its way of signing each frame.
+	    </p>
+	    <p>
+	      I take on a small number of commissions each year — mostly portraits, occasionally a quiet wedding, rarely an editorial. If you would like to work together, please write. I answer all letters, though sometimes it takes me a few days.
+	    </p>
+	    <div class="about__sign">
+	      <div><span>Based in</span> Kyoto, Japan</div>
+	      <div><span>Also working from</span> Lisbon, Portugal</div>
+	      <div><span>Represented by</span> Nomad Inc.</div>
+	    </div>
+	  </div>
+	</section>
+	<!-- ============ Works ============ -->
+	<section class="section works" id="works">
+	  <div class="works__header">
+	    <h2 class="works__title">
+	      Selected works, made between <em>2019 and 2024.</em>
+	    </h2>
+	    <div class="works__count">Twelve frames / 02</div>
+	  </div>
+	  <div class="works__grid" id="worksGrid">
+	    <article class="work" data-index="0">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-garden-kyoto/900/1125" alt="Morning Garden, Kyoto">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">Morning Garden, Kyoto</span>
+	          <span class="work__year">2023</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="1">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-asa-window/900/600" alt="Asa at the Window">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name"><em>Asa at the Window</em></span>
+	          <span class="work__year">2022</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="2">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-two-pears/900/1125" alt="Two Pears, Higashiyama">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">Two Pears, Higashiyama</span>
+	          <span class="work__year">2024</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="3">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-long-hallway/900/600" alt="The Long Hallway">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">The Long Hallway</span>
+	          <span class="work__year">2021</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="4">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-lisbon-tuesday/900/1125" alt="Lisbon, Tuesday Morning">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">Lisbon, <em>Tuesday Morning</em></span>
+	          <span class="work__year">2023</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="5">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-father-hands/900/1125" alt="My Father's Hands">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">My Father's Hands</span>
+	          <span class="work__year">2022</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="6">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-river-fog/900/600" alt="River Fog, Arashiyama">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">River Fog, Arashiyama</span>
+	          <span class="work__year">2024</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="7">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-studio-winter/900/1125" alt="The Studio in Winter">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">The Studio in Winter</span>
+	          <span class="work__year">2023</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="8">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-quiet-wedding/900/600" alt="Quiet Wedding, Alentejo">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">Quiet Wedding, Alentejo</span>
+	          <span class="work__year">2022</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="9">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-after-rain/900/1125" alt="After the Rain">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">After the Rain</span>
+	          <span class="work__year">2024</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="10">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-old-cat/900/1125" alt="The Old Cat">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">The Old Cat</span>
+	          <span class="work__year">2023</span>
+	        </div>
+	      </button>
+	    </article>
+	    <article class="work" data-index="11">
+	      <button class="work__btn" type="button">
+	        <div class="work__image">
+	          <img src="https://picsum.photos/seed/work-kamogawa-light/900/600" alt="Last Light, Kamogawa">
+	          <span class="work__view" aria-hidden="true">+</span>
+	        </div>
+	        <div class="work__caption">
+	          <span class="work__name">Last Light, Kamogawa</span>
+	          <span class="work__year">2024</span>
+	        </div>
+	      </button>
+	    </article>
+	  </div>
+	</section>
+	<!-- ============ Archive marquee ============ -->
+	<section class="archive" aria-label="Archive fragments">
+	  <div class="archive__header">
+	    <h2 class="archive__title">
+	      Fragments from the archive, <em>scrolling sideways.</em>
+	    </h2>
+	    <div class="archive__hint">Archive / 03 · hover to pause</div>
+	  </div>
+	  <div class="archive__track" id="archiveTrack">
+	    <!-- Images will be cloned by JS for seamless loop -->
+	  </div>
+	</section>
+	<!-- ============ Featured ============ -->
+	<section class="featured">
+	  <div class="featured__grid">
+	    <div class="featured__image">
+	      <img src="https://picsum.photos/seed/featured-morning-garden/1200/1500" alt="Featured photograph: Morning Garden, Kyoto">
+	    </div>
+	    <div class="featured__text">
+	      <div class="featured__no">Featured frame / 04</div>
+	      <h2 class="featured__title">Morning Garden, <em>Kyoto</em></h2>
+	      <div class="featured__meta">
+	        <span>2023</span>
+	        <span>Kodak Portra 400</span>
+	        <span>Leica M6 · 50mm Summicron</span>
+	      </div>
+	      <p class="featured__body">
+	        Made in my mother's garden the morning after a typhoon, when the spiderwebs were heavy with water and the camellias had all fallen in one night. I shot eleven frames and kept this one. The light lasted perhaps eight minutes.
+	      </p>
+	      <p class="featured__body">
+	        <em>Prints available upon request. Edition of seven, signed and numbered, silver gelatin on Hahnemühle Photo Rag.</em>
+	      </p>
+	    </div>
+	  </div>
+	</section>
+	<!-- ============ Contact ============ -->
+	<section class="contact" id="contact">
+	  <div class="section-label">Contact / 05</div>
+	  <h2 class="contact__title">
+	    <span class="line"><span class="inner">Write to me about</span></span>
+	    <span class="line"><span class="inner">your project, or simply</span></span>
+	    <span class="line"><span class="inner"><em>say hello.</em></span></span>
+	  </h2>
+	  <div class="contact__email">
+	    <div class="contact__email-label">Direct correspondence</div>
+	    <a class="contact__email-link" href="mailto:mira@aoyagi.studio">mira@aoyagi.studio</a>
+	  </div>
+	  <div class="contact__grid">
+	    <div class="contact__item">
+	      <div class="contact__item-label">Studio</div>
+	      <div class="contact__item-value">
+	        14-2 Karasuma-dōri<br>
+	        Nakagyō-ku, Kyoto<br>
+	        Japan 604-8005
+	      </div>
+	    </div>
+	    <div class="contact__item">
+	      <div class="contact__item-label">Elsewhere</div>
+	      <div class="contact__item-value">
+	        <a href="#">Instagram</a><br>
+	        <a href="#">Are.na</a><br>
+	        <a href="#">Journal</a>
+	      </div>
+	    </div>
+	    <div class="contact__item">
+	      <div class="contact__item-label">Representation</div>
+	      <div class="contact__item-value">
+	        Nomad Inc., Tokyo<br>
+	        <a href="mailto:bookings@nomad.jp">bookings@nomad.jp</a><br>
+	        +81 75 000 0000
+	      </div>
+	    </div>
+	  </div>
+	</section>
+	<!-- ============ Footer ============ -->
+	<footer class="footer">
+	  <div class="footer__brand">Mira Aoyagi — Studio</div>
+	  <div>© 2024 · All photographs by Mira Aoyagi</div>
+	  <div>Site built quietly, in Kyoto</div>
+	</footer>
+	<!-- ============ Lightbox ============ -->
+	<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+	  <div class="lightbox__backdrop"></div>
+	  <button class="lightbox__close" id="lbClose" aria-label="Close">
+	    <span>Close</span>
+	    <span class="lightbox__close-icon" aria-hidden="true">×</span>
+	  </button>
+	  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous photograph">
+	    <span class="lightbox__nav-icon" aria-hidden="true">←</span>
+	    <span>Prev</span>
+	  </button>
+	  <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next photograph">
+	    <span>Next</span>
+	    <span class="lightbox__nav-icon" aria-hidden="true">→</span>
+	  </button>
+	  <div class="lightbox__frame">
+	    <div class="lightbox__image-wrap">
+	      <img class="lightbox__image" id="lbImage" src="" alt="">
+	    </div>
+	    <aside class="lightbox__meta">
+	      <div class="lightbox__meta-label">Frame No. <span id="lbIndex">01</span></div>
+	      <h3 class="lightbox__title" id="lbTitle">—</h3>
+	      <div class="lightbox__meta-line">
+	        <span id="lbYear">—</span>
+	        <span id="lbFilm">—</span>
+	        <span id="lbCamera">—</span>
+	      </div>
+	      <p class="lightbox__desc" id="lbDesc">—</p>
+	      <div class="lightbox__counter">
+	        <span><span class="lightbox__counter-current" id="lbCounterCurrent">01</span> / <span id="lbCounterTotal">12</span></span>
+	        <span>Use ← → to navigate</span>
+	      </div>
+	    </aside>
+	  </div>
+	</div>
+	<script>
+	  // ============ Works metadata ============
+	  const works = [
+	    { full: 'https://picsum.photos/seed/work-garden-kyoto/1600/2000', title: 'Morning Garden, Kyoto', year: '2023', film: 'Kodak Portra 400', camera: 'Leica M6 · 50mm', desc: 'Made in my mother\'s garden the morning after a typhoon, when the spiderwebs were heavy with water and the camellias had all fallen in one night.' },
+	    { full: 'https://picsum.photos/seed/work-asa-window/1600/1067', title: 'Asa at the Window', year: '2022', film: 'Kodak Tri-X 400', camera: 'Leica M6 · 35mm', desc: 'Asa, who was staying with us that spring, reading the letters her grandmother had kept for forty years. The window faces east.' },
+	    { full: 'https://picsum.photos/seed/work-two-pears/1600/2000', title: 'Two Pears, Higashiyama', year: '2024', film: 'Kodak Portra 800', camera: 'Leica M6 · 50mm', desc: 'A still life on the kitchen table, the last of the season\'s pears. The light moved across them in eleven minutes.' },
+	    { full: 'https://picsum.photos/seed/work-long-hallway/1600/1067', title: 'The Long Hallway', year: '2021', film: 'Ilford HP5+', camera: 'Leica M6 · 35mm', desc: 'Ryōan-ji, in the hour before closing. A monk walked the length of it and did not look back.' },
+	    { full: 'https://picsum.photos/seed/work-lisbon-tuesday/1600/2000', title: 'Lisbon, Tuesday Morning', year: '2023', film: 'Kodak Portra 400', camera: 'Leica M6 · 35mm', desc: 'On a borrowed bicycle, lost in Alfama. The trams were not running yet and the bakeries were just opening.' },
+	    { full: 'https://picsum.photos/seed/work-father-hands/1600/2000', title: 'My Father\'s Hands', year: '2022', film: 'Kodak Tri-X 400', camera: 'Leica M6 · 50mm', desc: 'My father repairing a lamp he has repaired twelve times before. He is seventy-one and refuses to buy a new one.' },
+	    { full: 'https://picsum.photos/seed/work-river-fog/1600/1067', title: 'River Fog, Arashiyama', year: '2024', film: 'Kodak Portra 400', camera: 'Leica M6 · 35mm', desc: 'We arrived too late for the cormorant fishing and stood instead in the fog. The river was very loud.' },
+	    { full: 'https://picsum.photos/seed/work-studio-winter/1600/2000', title: 'The Studio in Winter', year: '2023', film: 'Ilford HP5+', camera: 'Leica M6 · 35mm', desc: 'The north-facing room where I print. The radiator clicks and the cat sleeps on the chemistry. She is called Yuki.' },
+	    { full: 'https://picsum.photos/seed/work-quiet-wedding/1600/1067', title: 'Quiet Wedding, Alentejo', year: '2022', film: 'Kodak Portra 400', camera: 'Leica M6 · 50mm', desc: 'Inês and João, married in a field of cork oaks with thirty people and no music but the wind. The dinner lasted six hours.' },
+	    { full: 'https://picsum.photos/seed/work-after-rain/1600/2000', title: 'After the Rain', year: '2024', film: 'Kodak Portra 800', camera: 'Leica M6 · 50mm', desc: 'The path along the canal, just after the storm passed. A single heron, very still. We watched each other for a minute.' },
+	    { full: 'https://picsum.photos/seed/work-old-cat/1600/2000', title: 'The Old Cat', year: '2023', film: 'Kodak Tri-X 400', camera: 'Leica M6 · 50mm', desc: 'Yuki, who is seventeen and has stopped going outside. She sleeps now in a square of afternoon light that measures roughly one cat.' },
+	    { full: 'https://picsum.photos/seed/work-kamogawa-light/1600/1067', title: 'Last Light, Kamogawa', year: '2024', film: 'Kodak Portra 400', camera: 'Leica M6 · 35mm', desc: 'The river at half past five, in the last week of October. The herons were already asleep on the mid-river stones.' }
+	  ];
+	  // ============ Nav scroll state ============
+	  const nav = document.getElementById('nav');
+	  let lastScroll = 0;
+	  window.addEventListener('scroll', () => {
+	    const y = window.scrollY;
+	    if (y > 40) nav.classList.add('is-scrolled');
+	    else nav.classList.remove('is-scrolled');
+	    lastScroll = y;
+	  }, { passive: true });
+	  // ============ IntersectionObserver: reveal on scroll ============
+	  const reveal = new IntersectionObserver((entries) => {
+	    entries.forEach(e => {
+	      if (e.isIntersecting) {
+	        e.target.classList.add('is-in');
+	        reveal.unobserve(e.target);
+	      }
+	    });
+	  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+	  document.querySelectorAll('.hero, .about, .contact').forEach(el => reveal.observe(el));
+	  // Works grid: stagger reveal
+	  const workItems = document.querySelectorAll('.work');
+	  const worksObserver = new IntersectionObserver((entries) => {
+	    entries.forEach((e, i) => {
+	      if (e.isIntersecting) {
+	        const idx = Array.from(workItems).indexOf(e.target);
+	        setTimeout(() => e.target.classList.add('is-in'), (idx % 3) * 90);
+	        worksObserver.unobserve(e.target);
+	      }
+	    });
+	  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+	  workItems.forEach(el => worksObserver.observe(el));
+	  // ============ Archive marquee ============
+	  const archiveSeeds = [
+	    'arc-1', 'arc-2', 'arc-3', 'arc-4', 'arc-5', 'arc-6',
+	    'arc-7', 'arc-8', 'arc-9', 'arc-10', 'arc-11', 'arc-12'
+	  ];
+	  const archiveLabels = [
+	    'Lisbon · 2023', 'Kyoto · 2024', 'Alentejo · 2022', 'Arashiyama · 2024',
+	    'Higashiyama · 2024', 'Kamogawa · 2024', 'Studio · 2023', 'Alfama · 2023',
+	    'Gion · 2022', 'Thebes · 2021', 'Nara · 2023', 'Setouchi · 2024'
+	  ];
+	  const track = document.getElementById('archiveTrack');
+	  // Double the items for seamless loop
+	  for (let pass = 0; pass < 2; pass++) {
+	    archiveSeeds.forEach((seed, i) => {
+	      const item = document.createElement('div');
+	      item.className = 'archive__item';
+	      item.innerHTML = `
+	        <img src="https://picsum.photos/seed/${seed}/600/750" alt="Archive fragment ${i + 1}">
+	        <span class="archive__item-label">${archiveLabels[i]}</span>
+	      `;
+	      track.appendChild(item);
+	    });
+	  }
+	  // ============ Lightbox ============
+	  const lightbox = document.getElementById('lightbox');
+	  const lbImage = document.getElementById('lbImage');
+	  const lbIndex = document.getElementById('lbIndex');
+	  const lbTitle = document.getElementById('lbTitle');
+	  const lbYear = document.getElementById('lbYear');
+	  const lbFilm = document.getElementById('lbFilm');
+	  const lbCamera = document.getElementById('lbCamera');
+	  const lbDesc = document.getElementById('lbDesc');
+	  const lbCounterCurrent = document.getElementById('lbCounterCurrent');
+	  const lbCounterTotal = document.getElementById('lbCounterTotal');
+	  let currentIdx = 0;
+	  lbCounterTotal.textContent = String(works.length).padStart(2, '0');
+	  function openLightbox(idx) {
+	    currentIdx = idx;
+	    updateLightbox(true);
+	    lightbox.classList.add('is-open');
+	    lightbox.setAttribute('aria-hidden', 'false');
+	    document.body.style.overflow = 'hidden';
+	  }
+	  function closeLightbox() {
+	    lightbox.classList.remove('is-open');
+	    lightbox.classList.remove('is-loaded');
+	    lightbox.setAttribute('aria-hidden', 'true');
+	    document.body.style.overflow = '';
+	  }
+	  function updateLightbox(initial = false) {
+	    const w = works[currentIdx];
+	    lightbox.classList.remove('is-loaded');
+	    const img = new Image();
+	    img.onload = () => {
+	      lbImage.src = w.full;
+	      lbImage.alt = w.title;
+	      lbIndex.textContent = String(currentIdx + 1).padStart(2, '0');
+	      lbTitle.innerHTML = w.title.replace(/,([^,]+)$/, ',<em>$1</em>');
+	      lbYear.textContent = w.year;
+	      lbFilm.textContent = w.film;
+	      lbCamera.textContent = w.camera;
+	      lbDesc.textContent = w.desc;
+	      lbCounterCurrent.textContent = String(currentIdx + 1).padStart(2, '0');
+	      // Slight delay for cross-fade feel
+	      requestAnimationFrame(() => {
+	        requestAnimationFrame(() => lightbox.classList.add('is-loaded'));
+	      });
+	    };
+	    img.src = w.full;
+	  }
+	  function nextWork() {
+	    currentIdx = (currentIdx + 1) % works.length;
+	    updateLightbox();
+	  }
+	  function prevWork() {
+	    currentIdx = (currentIdx - 1 + works.length) % works.length;
+	    updateLightbox();
+	  }
+	  workItems.forEach((el, i) => {
+	    el.querySelector('.work__btn').addEventListener('click', () => openLightbox(i));
+	  });
+	  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+	  document.getElementById('lbPrev').addEventListener('click', prevWork);
+	  document.getElementById('lbNext').addEventListener('click', nextWork);
+	  document.querySelector('.lightbox__backdrop').addEventListener('click', closeLightbox);
+	  document.addEventListener('keydown', (e) => {
+	    if (!lightbox.classList.contains('is-open')) return;
+	    if (e.key === 'Escape') closeLightbox();
+	    else if (e.key === 'ArrowRight') nextWork();
+	    else if (e.key === 'ArrowLeft') prevWork();
+	  });
+	  // Touch swipe on lightbox (mobile)
+	  let touchStartX = 0;
+	  lightbox.addEventListener('touchstart', (e) => {
+	    touchStartX = e.touches[0].clientX;
+	  }, { passive: true });
+	  lightbox.addEventListener('touchend', (e) => {
+	    const dx = e.changedTouches[0].clientX - touchStartX;
+	    if (Math.abs(dx) > 50) {
+	      if (dx > 0) prevWork();
+	      else nextWork();
+	    }
+	  }, { passive: true });
+	  // ============ Smooth scroll for anchor links ============
+	  document.querySelectorAll('a[href^="#"]').forEach(a => {
+	    a.addEventListener('click', (e) => {
+	      const id = a.getAttribute('href');
+	      if (id.length > 1) {
+	        const el = document.querySelector(id);
+	        if (el) {
+	          e.preventDefault();
+	          window.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
+	        }
+	      }
+	    });
+	  });
+	</script>
+	</body>
+	</html>
